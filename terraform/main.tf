@@ -112,11 +112,11 @@ resource "google_storage_bucket_iam_member" "biglake_gcs_reader" {
 }
 
 resource "google_bigquery_dataset" "zero_trust_lakehouse" {
-  dataset_id                  = "zero_trust_lakehouse_${var.environment}"
-  friendly_name               = "2027 Zero-Trust Governed Lakehouse"
-  description                 = "PII-sanitized analytics and attribution warehouse pinned to europe-north1"
-  location                    = var.region
-  delete_contents_on_destroy  = false
+  dataset_id                 = "zero_trust_lakehouse_${var.environment}"
+  friendly_name              = "2027 Zero-Trust Governed Lakehouse"
+  description                = "PII-sanitized analytics and attribution warehouse pinned to europe-north1"
+  location                   = var.region
+  delete_contents_on_destroy = false
 
   default_table_expiration_ms = null
 }
