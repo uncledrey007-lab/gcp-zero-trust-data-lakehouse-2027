@@ -33,3 +33,7 @@
 - **Performance Optimization (4.8/5):** `<10ms` Bigtable feature serving and BigQuery Storage Write API.
 - **Cost Optimization (4.8/5):** Scale-to-zero compute, Spot VMs, and incremental Dataform builds.
 - **AI Governance & Sustainability (4.8/5):** End-to-end Dataplex lineage pinned to carbon-efficient `europe-north1`.
+
+## 5. Quick-Start Deployment & Governance Docs
+* **Architectural Decision Records:** See [`docs/ADR.md`](docs/ADR.md) for detailed trade-off analyses (Inline DLP, BigLake Iceberg, and DLQ isolation).
+* **Ready-to-Deploy Terraform:** Copy `terraform/terraform.tfvars.example` to `terraform/terraform.tfvars` and run `make init && make plan` to provision all `europe-north1` resources.
