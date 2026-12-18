@@ -31,3 +31,18 @@ jobs:
 
       - name: Terraform Validate
         run: terraform validate
+
+  python-dataflow-ci:
+    name: Dataflow Python Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Dataflow Pipeline Syntax
+        run: python -m py_compile dataflow/pii_redaction_pipeline.py
