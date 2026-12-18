@@ -1,0 +1,54 @@
+config {
+  type: "incremental",
+  schema: "zero_trust_lakehouse_prod",
+  name: "fct_attributed_revenue",
+  description: "Closed-loop multi-touch revenue attribution mart built incrementally from DLP-sanitized events.",
+  uniqueKey: ["conversion_event_id"],
+  bigquery: {
+    partitionBy: "DATE(event_timestamp)",
+    clusterBy: ["attribution_channel", "user_hmac_hash"],
+    requirePartitionFilter: true
+  },
+  assertions: {
+    uniqueKey: ["conversion_event_id"],
+    nonNull: ["conversion_event_id", "user_hmac_hash", "event_timestamp", "attributed_revenue_eur"],
+    rowConditions: [
+      "attributed_revenue_eur >= 0",
+      "LENGTH(user_hmac_hash) = 64",
+      "NOT REGEXP_CONTAINS(user_hmac_hash, r'@')"
+    ]
+  },
+  tags: ["finops-optimized", "gdpr-compliant", "closed-loop-attribution"]
+}
+
+WITH sanitized_conversions AS (
+  SELECT
+    event_id AS conversion_event_id,
+    user_hmac_hash,
+    session_id,
+    COALESCE(utm_source, "direct") AS attribution_channel,
+    campaign_id,
+    CAST(revenue_eur AS NUMERIC) AS attributed_revenue_eur,
+    CAST(ad_spend_eur AS NUMERIC) AS attributed_spend_eur,
+    event_timestamp,
+    CURRENT_TIMESTAMP() AS mart_updated_at
+  FROM
+    ${ref("stg_sanitized_events")}
+  WHERE
+    event_type = "purchase_completed"
+    ${when(incremental(), `AND event_timestamp >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 3 DAY)`)}
+)
+
+SELECT
+  conversion_event_id,
+  user_hmac_hash,
+  session_id,
+  attribution_channel,
+  campaign_id,
+  attributed_revenue_eur,
+  attributed_spend_eur,
+  SAFE_DIVIDE(attributed_revenue_eur, NULLIF(attributed_spend_eur, 0)) AS roas_multiplier,
+  event_timestamp,
+  mart_updated_at
+FROM
+  sanitized_conversions

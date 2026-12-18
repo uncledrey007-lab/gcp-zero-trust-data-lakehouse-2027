@@ -1,0 +1,5 @@
+defaultProject: your-gcp-project-id
+defaultLocation: europe-north1
+defaultDataset: zero_trust_lakehouse_prod
+defaultAssertionDataset: dataform_assertions
+dataformCoreVersion: 3.0.0
