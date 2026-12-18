@@ -3,7 +3,7 @@
 # 2027 Zero-Trust Real-Time Data Pipeline & Open Lakehouse Architecture
 
 
-**Author:** Dare Clement Orungbe | Lead Cloud & MarTech Systems Architect  
+**Author:** Dare Clement, O. | MarTech, Cloud & Systems Architect • [LinkedIn](https://www.linkedin.com/in/uncledrey007/) • [Portfolio](https://uncledrey.com)  
 **Primary Cloud:** Google Cloud Platform (GCP) | **Region:** `europe-north1` (Hamina, Finland)
 
 ![Architecture Topology](docs/architecture-topology.png)
