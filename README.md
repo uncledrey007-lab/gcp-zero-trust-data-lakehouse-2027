@@ -1,4 +1,4 @@
-![Architecture & IaC Validation](https://github.com)# 2027 Zero-Trust Real-Time Data Pipeline & Open Lakehouse Architecture
+![Architecture & IaC Validation](https://github.com)
 
 **Author:** Dare Clement Orungbe | Lead Cloud & MarTech Systems Architect  
 **Primary Cloud:** Google Cloud Platform (GCP) | **Region:** `europe-north1` (Hamina, Finland)
